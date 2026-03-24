@@ -1,75 +1,69 @@
-
 # 🏛️ CaseTextFinder
 
-A Python tool for Indian legal researchers to **automatically retrieve Supreme Court case titles** and **download their judgments (PDFs)** based on a natural language description of a legal issue.
+A Python tool for Indian legal researchers to **automatically retrieve Supreme Court cases** and **generate beautifully formatted Case Briefs (PDFs)** based on a natural language description of a legal issue.
 
 ---
 
 ## 🚀 Features
 
-- 🧠 Uses LLMs to identify relevant Supreme Court case titles from a legal issue.
-- 🔎 Scrapes **Indian Kanoon** to find and download the PDFs of judgments.
-- 📄 Lets you choose multiple relevant cases to download in one go.
-- 🔤 Smart formatting of case titles (`v.` → `vs`, consistent casing, etc.).
+- 🧠 **AI-Powered Search**: Uses Google Gemini to identify relevant Supreme Court case titles from a plain English legal issue.
+- ⚡ **Lightning Fast Scraping**: Scrapes **Indian Kanoon** directly using `BeautifulSoup` to safely and instantly extract judgment text (completely bypassing fragile browser automation).
+- 📜 **AI Case Briefs**: Automatically reads the judgment text and uses Gemini to summarize the facts, issues, observations, and final verdict into a structured Case Brief.
+- 🖨️ **PDF Generation**: Converts the AI's markdown summary into a cleanly styled, watermarked PDF document.
+- 🖥️ **Web Interface**: Includes a user-friendly web interface built with `Streamlit`.
 
 ---
 
 ## 🛠️ Installation
 
-1. Clone the repo:
+### 1. System Requirements (IMPORTANT)
+To generate the final PDF briefs, this application requires a standalone system tool called `wkhtmltopdf`. 
+*(Note: Because this is a system-level executable and not a Python package, it **cannot** be put in `requirements.txt`.)*
 
-   ```bash
-   git clone https://github.com/yourusername/CaseTextFinder.git
-   cd CaseTextFinder
-   ```
+**On Windows:**
+1. Download the installer from the official website: [wkhtmltopdf.org](https://wkhtmltopdf.org/downloads.html) (Or install via `winget install wkhtmltopdf`)
+2. Run the installer and ensure it installs to the default location: `C:\Program Files\wkhtmltopdf\`
+3. The app is hardcoded to look for the executable at `C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe`.
 
-2. Create a virtual environment:
+### 2. Python Setup
+Clone the repository and install the Python dependencies:
 
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate   # Windows
-   ```
+```bash
+# Create a virtual environment
+python -m venv venv
+venv\Scripts\activate   # Windows
 
-3. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Create a `.env` file with your OpenRouter API key:
-
-   ```env
-   OPENROUTER_API_KEY=your_openrouter_api_key_here
-   ```
-
----
-
-## 🧠 Models Used
-
-LLMs are called via [OpenRouter](https://openrouter.ai/). You can change the model in `llm.py`.
-
-Example:
-```python
-model="anthropic/claude-3-haiku:free"
+# Install Python packages
+pip install -r requirements.txt
 ```
 
-You can also try:
-- `openai/gpt-3.5-turbo`
-- `mistralai/mixtral-8x7b-instruct:free`
-- `google/gemma-7b`
+### 3. API Keys
+Create a `.env` file in the root folder with your Google AI Studio API key (for Gemini):
+
+```env
+GEMINI_API_KEY=your_google_ai_studio_api_key_here
+LLM_MODEL=gemini-2.5-flash
+```
 
 ---
 
 ## ▶️ Usage
 
+### Web Interface (Recommended)
+Launch the interactive web UI using Streamlit:
+```bash
+streamlit run frontend.py
+```
+1. Enter your legal issue in plain English.
+2. The app will suggest the most relevant cases.
+3. Select cases to summarize and click "Generate Case Briefs".
+4. Check your `/briefs` folder for the final PDFs!
+
+### Backend / CLI Mode
+You can also run the pipeline purely from the terminal to watch the execution trace:
 ```bash
 python main.py
 ```
-
-1. Enter a natural language legal issue (e.g. *"Violation of fundamental rights due to internet shutdowns in Jammu and Kashmir."*).
-2. The assistant will suggest the most relevant case titles.
-3. Choose one or more cases to download.
-4. PDFs are saved in the `/downloads` directory.
 
 ---
 
@@ -77,38 +71,22 @@ python main.py
 
 ```text
 CaseTextFinder/
-├── main.py               # Main script for running the tool
-├── llm.py                # LLM functions for title generation
-├── .env                  # API key (not included)
+├── frontend.py           # Streamlit Web UI
+├── main.py               # Core logic for scraping and PDF generation
+├── llm.py                # Google Gemini AI functions (titles + summaries)
+├── .env                  # API keys and model config
 ├── requirements.txt      # Python dependencies
-├── downloads/            # Output folder for judgment PDFs
+├── downloads/            # Raw scraped text cache
+├── briefs/               # The final formatted PDF Case Briefs
 ```
-
----
-
-## 📌 Notes
-
-- Currently filters only **Supreme Court** judgments.
-- Accuracy depends on LLM response and Indian Kanoon search results.
-- Title normalization improves match quality.
-
----
-
-## ✨ Future Ideas
-
-- Add relevance scoring for multiple case suggestions.
-- Extend to High Courts.
-- Optional summary previews using LLMs.
 
 ---
 
 ## 🙏 Acknowledgments
 
-- [OpenRouter](https://openrouter.ai/)
+- [Google AI Studio (Gemini)](https://aistudio.google.com/)
 - [Indian Kanoon](https://indiankanoon.org/)
-- [Selenium](https://www.selenium.dev/)
-
----
+- [Streamlit](https://streamlit.io/)
+- [wkhtmltopdf](https://wkhtmltopdf.org/)
 
 > Made with ❤️ to make legal research easier.
-```

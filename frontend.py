@@ -35,7 +35,7 @@ if "case_titles" not in st.session_state:
 # 📝 Input
 with st.container():
     st.markdown("### 📝 Enter Legal Issue")
-    user_query = st.text_area("", placeholder="E.g., Fundamental rights and national security")
+    user_query = st.text_area("Legal Issue", placeholder="E.g., Fundamental rights and national security", label_visibility="collapsed")
     st.caption("Describe your legal issue in plain English.")
 
 # 🔘 Trigger search

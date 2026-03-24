@@ -1,0 +1,24 @@
+# Environment variables (API Keys)
+.env
+
+# Virtual Environment
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Generated App Folders (Outputs)
+downloads/
+briefs/
+
+# Temporary test scripts
+test_*.py
+
+# OS Files
+.DS_Store
+Thumbs.db

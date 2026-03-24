@@ -6,15 +6,13 @@ from dotenv import load_dotenv
 
 # --- Load API key from .env ---
 load_dotenv()
-api_key = os.getenv("OPENROUTER_API_KEY")
-#meta-llama/llama-3.3-70b-instruct:free
-#deepseek/deepseek-r1-0528:free
+api_key = os.getenv("GEMINI_API_KEY")
 
-DEFAULT_MODEL = os.getenv("LLM_MODEL", "moonshotai/kimi-k2:free")
+DEFAULT_MODEL = os.getenv("LLM_MODEL", "gemini-2.5-flash")
 
-# --- OpenRouter client ---
+# --- Gemini client via OpenAI SDK ---
 client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
     api_key=api_key
 )
 
@@ -83,8 +81,7 @@ Legal Issue:
 
 # --- Case Brief Generator from Judgment Text ---
 def generate_brief_from_judgment(case_title: str, judgment_text: str, retries=2) -> str:
-    prompt = 
-    f"""
+    prompt = f"""
 "You are a legal research assistant. Your only job is to output a structured case brief based on the judgment text provided — without any internal reasoning, thinking steps, or commentary. Do not explain your actions. Only return the final formatted brief as per the sections defined below."
 
 CASE NAME
